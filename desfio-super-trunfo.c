@@ -7,9 +7,10 @@ int main(){
     float população_1, area_1, pib_1, dp_1, pib_per_capita_1; 
 
     char estado_2[13], id_2[4], cidade_2[50];
-    int  pontos_turisticos_2;
+    int pontos_turisticos_2;
     float população_2, area_2, pib_2, dp_2, pib_per_capita_2; 
 
+    int atributo;
 
     printf("Olá, seja bem vindo ao cadastro de cartas, a seguir preencha com as informações.\n");
 
@@ -100,11 +101,56 @@ int main(){
 
 
     //comparação
-    if( população_1 > população_2){
-        printf("Ganhou a Carta 1 - %s, (%s): com população: %f", cidade_1, estado_1, população_1);
-    }else {
-        printf("Ganhou a Carta 2 - %s, (%s): com população: %f", cidade_2, estado_2, população_2);
+    printf("Qual atributo deseja comprar ?\n");
+    printf("1 - População\n");
+    printf("2 - Área\n");
+    printf("3 - PIB\n" );
+    printf("4 - Pontos Turisticos\n" );
+    scanf(" %d", &atributo);
+
+    switch (atributo){
+        
+    case 1:
+        if ( população_1 > população_2)
+        {
+            printf("Carta 1 Venceu !");
+        }else{
+            printf("Carta 2 Venceu !");
+        }
+        break;
+
+    case 2:
+        if ( area_1 > area_2)
+        {
+            printf("Carta 1 Venceu !");
+        }else{
+            printf("Carta 2 Venceu !");
+        }
+        break;
+
+    case 3:
+        if ( pib_1 > pib_2)
+        {
+            printf("Carta 1 Venceu !");
+        }else{
+            printf("Carta 2 Venceu !");
+        }
+        break;
+
+    case 4:
+        if ( pontos_turisticos_1 > pontos_turisticos_2)
+        {
+            printf("Carta 1 Venceu !");
+        }else{
+            printf("Carta 2 Venceu !");
+        }
+        break;
+    
+    default:
+        break;
     }
+
+
 
     return 0;
 }
